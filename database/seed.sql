@@ -1,0 +1,27 @@
+-- =====================================================================
+-- ITI ConnectX - Fictional Sample Data (60 Beneficiaries across 5 ITIs)
+-- Generated with Werkzeug PBKDF2-SHA256 password hashes
+-- =====================================================================
+USE `iti_connectx`;
+
+-- 1. Insert 5 Government ITIs
+INSERT INTO `itis` (`code`, `name`, `short_name`, `district`, `address`, `contact_email`, `contact_phone`, `principal_name`, `capacity`, `is_active`) VALUES ('ITI-NGL', 'Government Industrial Training Institute, Nagercoil', 'Nagercoil', 'Kanyakumari', 'Konam Road, Nagercoil, Tamil Nadu 629004', 'principal.nagercoil@iticonnectx.gov.in', '04652-260101', 'Dr. S. Murugesan', 240, 1);
+INSERT INTO `itis` (`code`, `name`, `short_name`, `district`, `address`, `contact_email`, `contact_phone`, `principal_name`, `capacity`, `is_active`) VALUES ('ITI-THK', 'Government Industrial Training Institute, Thuckalay', 'Thuckalay', 'Kanyakumari', 'NH-66 Main Road, Thuckalay, Tamil Nadu 629175', 'principal.thuckalay@iticonnectx.gov.in', '04651-250202', 'Mr. K. Rajendran', 180, 1);
+INSERT INTO `itis` (`code`, `name`, `short_name`, `district`, `address`, `contact_email`, `contact_phone`, `principal_name`, `capacity`, `is_active`) VALUES ('ITI-KZT', 'Government Industrial Training Institute, Kuzhithurai', 'Kuzhithurai', 'Kanyakumari', 'Vettuvenni Junction, Kuzhithurai, Tamil Nadu 629163', 'principal.kuzhithurai@iticonnectx.gov.in', '04651-260303', 'Mrs. R. Meenakshi', 160, 1);
+INSERT INTO `itis` (`code`, `name`, `short_name`, `district`, `address`, `contact_email`, `contact_phone`, `principal_name`, `capacity`, `is_active`) VALUES ('ITI-MTD', 'Government Industrial Training Institute, Marthandam', 'Marthandam', 'Kanyakumari', 'College Road, Marthandam, Tamil Nadu 629165', 'principal.marthandam@iticonnectx.gov.in', '04651-270404', 'Mr. A. Subramanian', 175, 1);
+INSERT INTO `itis` (`code`, `name`, `short_name`, `district`, `address`, `contact_email`, `contact_phone`, `principal_name`, `capacity`, `is_active`) VALUES ('ITI-CLC', 'Government Industrial Training Institute, Colachel', 'Colachel', 'Kanyakumari', 'Harbour Approach Road, Colachel, Tamil Nadu 629251', 'principal.colachel@iticonnectx.gov.in', '04651-225505', 'Mrs. L. Saraswathi', 140, 1);
+
+-- 2. Insert Demo User Accounts (all 3 roles)
+-- Demo Credentials:
+--   superadmin       / Admin@123
+--   district_officer / Officer@123
+--   iti_nagercoil    / Iti@123 (same password for thuckalay, kuzhithurai, marthandam, colachel)
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Dr. Kavitha Raman', 'superadmin', 'superadmin@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$pXQQlp0MoeNT4Agu$c8b082984615608ff95b1969b3046387780939d74666bc0ff951e30f565ae784', 'super_admin', NULL, 'State Portal Super Administrator', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mr. Velmurugan Pillai', 'district_officer', 'dsto@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$X5qA64eJe5X5uJb2$ed06ee7b7e439a50fe986c6a5bc5d53b5517f66b60bf523fc48bc775a5bca1b6', 'district_officer', NULL, 'District Skill Training Officer', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mr. S. Arun Kumar', 'iti_nagercoil', 'admin.nagercoil@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$7wakGLHEMdLUbTrP$1881af40d714c94015511080638550bb8b8b66a0ac7ad3b6d1c4cf2d69431637', 'iti_admin', (SELECT id FROM `itis` WHERE `code` = 'ITI-NGL' LIMIT 1), 'ITI Administrator - Nagercoil', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mrs. P. Deepa', 'iti_thuckalay', 'admin.thuckalay@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$Zhcdz8xltLFXBflX$7ff93ddce083f0f095b2c997650eb4042ffe7efef35e8d06f66a342cafbdc64b', 'iti_admin', (SELECT id FROM `itis` WHERE `code` = 'ITI-THK' LIMIT 1), 'ITI Administrator - Thuckalay', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mr. M. Selvam', 'iti_kuzhithurai', 'admin.kuzhithurai@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$2VFSzwB02AvqYJUT$0c5e022fd79e55c6e2b13691cc6399cff2a1f0cde6ef4cba60567edf57dc0f7e', 'iti_admin', (SELECT id FROM `itis` WHERE `code` = 'ITI-KZT' LIMIT 1), 'ITI Administrator - Kuzhithurai', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mrs. V. Anitha', 'iti_marthandam', 'admin.marthandam@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$I18ZOPTZfFgoL2HK$fefdc91af9639125c3678f23b5dc51dec1c1cb930d8000a28065f7786c05dd4b', 'iti_admin', (SELECT id FROM `itis` WHERE `code` = 'ITI-MTD' LIMIT 1), 'ITI Administrator - Marthandam', 1);
+INSERT INTO `users` (`full_name`, `username`, `email`, `password_hash`, `role`, `iti_id`, `designation`, `is_active`) VALUES ('Mr. T. Karthik', 'iti_colachel', 'admin.colachel@iticonnectx.gov.in', 'pbkdf2:sha256:1000000$2Ep4bu9Lv3BDQ5Da$0dfec51b362a43dfaffecb8d7993622f786c54133b2d2cef6bf70fdcc1668c89', 'iti_admin', (SELECT id FROM `itis` WHERE `code` = 'ITI-CLC' LIMIT 1), 'ITI Administrator - Colachel', 1);
+
+-- 3. Beneficiaries table starts empty (only admin-registered students are stored)
