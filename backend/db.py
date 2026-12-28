@@ -24,7 +24,7 @@ def get_connection(include_db: bool = True):
         params["ssl_verify_cert"] = True
         params["ssl_verify_identity"] = True
 
-return pymysql.connect(**params)
+    return pymysql.connect(**params)
 
 
 @contextmanager
