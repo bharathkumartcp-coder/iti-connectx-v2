@@ -15,7 +15,7 @@ class Config:
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "iti_connectx")
-
+    DB_SSL_CA = os.getenv("DB_SSL_CA", "")
     CORS_ORIGINS = [
         origin.strip()
         for origin in os.getenv(
